@@ -1,0 +1,7 @@
+# An image tag that does not exist -> ImagePullBackOff
+spec:
+  template:
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27-oops

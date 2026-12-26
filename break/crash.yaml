@@ -1,0 +1,7 @@
+# A bad release that exits straight away -> CrashLoopBackOff
+spec:
+  template:
+    spec:
+      containers:
+        - name: nginx
+          command: [sh, -c, "echo 'ERROR: /etc/shop/config.yaml not found'; exit 1"]

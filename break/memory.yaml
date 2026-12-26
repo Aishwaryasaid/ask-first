@@ -1,0 +1,10 @@
+# Needs about 100Mi while starting, but is only allowed 50Mi -> OOMKilled
+spec:
+  template:
+    spec:
+      containers:
+        - name: nginx
+          command: [sh, -c, "head -c 100000000 /dev/zero | tail > /dev/null && exec nginx -g 'daemon off;'"]
+          resources:
+            limits:
+              memory: 50Mi

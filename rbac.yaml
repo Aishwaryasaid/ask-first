@@ -1,0 +1,46 @@
+# Two identities: one can only look, the other can only change one deployment.
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: investigator, namespace: agents}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: fixer, namespace: agents}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: investigator-read, namespace: demo}
+rules:
+  - apiGroups: [""]
+    resources: [pods, pods/log, events]
+    verbs: [get, list, watch]
+  - apiGroups: [apps]
+    resources: [deployments, replicasets]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: fixer-patch, namespace: demo}
+rules:
+  - apiGroups: [apps]
+    resources: [deployments]
+    resourceNames: [shop]
+    verbs: [get, patch]
+  # A rollback reads the old versions, which are stored as ReplicaSets
+  - apiGroups: [apps]
+    resources: [replicasets]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: investigator-read, namespace: demo}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: investigator-read}
+subjects:
+  - {kind: ServiceAccount, name: investigator, namespace: agents}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: fixer-patch, namespace: demo}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: fixer-patch}
+subjects:
+  - {kind: ServiceAccount, name: fixer, namespace: agents}
