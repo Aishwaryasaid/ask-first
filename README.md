@@ -73,6 +73,21 @@ Run the tests for the safety checks:
 python3 -m unittest
 ```
 
+## See it work
+
+**1. Kubernetes blocks the agent from deleting anything**
+
+**2. The agent finds the problem and suggests a fix**
+
+**3. Nothing changes until I type yes**
+
+<img width="2908" height="870" alt="2-approve"<img width="2926" height="680" alt="1-investigate" src="https://github.com/user-attachments/assets/dfaa897f-eb4d-4194-8d9d-a1c35ae86661" />
+<img width="2908" height="870" alt="2-approve" src="https://github.com/user-attachments/assets/ac59cfe8-e8c6-434d-85a2-67a358b7ffe9" />
+
+
+
+
+
 ## Limits
 
 - This is a lab project, not something to run in production.
